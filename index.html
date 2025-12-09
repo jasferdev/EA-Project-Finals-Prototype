@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Plant Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>MFG PLANT</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#production" class="nav-item" data-page="production">
+                    <span class="icon">🏭</span>
+                    <span>Production</span>
+                </a>
+                <a href="#equipment" class="nav-item" data-page="equipment">
+                    <span class="icon">⚙️</span>
+                    <span>Equipment</span>
+                </a>
+                <a href="#employees" class="nav-item" data-page="employees">
+                    <span class="icon">👥</span>
+                    <span>Employees</span>
+                </a>
+                <a href="#reports" class="nav-item" data-page="reports">
+                    <span class="icon">📈</span>
+                    <span>Reports</span>
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <span class="icon">⚡</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">AC</div>
+                <div class="user-info">
+                    <p class="user-name">Admin Control</p>
+                    <p class="user-role">Supervisor</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Manufacturing Plant Management</h1>
+                    <p class="subtitle">Real-time Operations Dashboard</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="notification-btn">🔔 <span class="badge">3</span></button>
+                    <button class="logout-btn">Log Out</button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>Dashboard Overview</h2>
+                        <p>System Status and Performance Metrics</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon production">📦</div>
+                            <div class="stat-content">
+                                <h3>Today's Production</h3>
+                                <p class="stat-number">2,450</p>
+                                <p class="stat-unit">Units</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon efficiency">⚡</div>
+                            <div class="stat-content">
+                                <h3>Plant Efficiency</h3>
+                                <p class="stat-number">94.5%</p>
+                                <p class="stat-unit">Operational</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon machines">🔧</div>
+                            <div class="stat-content">
+                                <h3>Active Machines</h3>
+                                <p class="stat-number">24</p>
+                                <p class="stat-unit">of 28</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon workforce">👷</div>
+                            <div class="stat-content">
+                                <h3>Workforce</h3>
+                                <p class="stat-number">156</p>
+                                <p class="stat-unit">Employees</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Production Line Status</h3>
+                                <span class="refresh-btn">🔄</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="production-line">
+                                    <div class="line-item">
+                                        <span class="line-name">Line A</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%;"></div>
+                                        </div>
+                                        <span class="line-status active">Active</span>
+                                    </div>
+                                    <div class="line-item">
+                                        <span class="line-name">Line B</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 72%;"></div>
+                                        </div>
+                                        <span class="line-status active">Active</span>
+                                    </div>
+                                    <div class="line-item">
+                                        <span class="line-name">Line C</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%;"></div>
+                                        </div>
+                                        <span class="line-status active">Active</span>
+                                    </div>
+                                    <div class="line-item">
+                                        <span class="line-name">Line D</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%; background: #ff6b6b;"></div>
+                                        </div>
+                                        <span class="line-status inactive">Maintenance</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Quality Control Metrics</h3>
+                                <span class="refresh-btn">🔄</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="metrics-list">
+                                    <div class="metric-item">
+                                        <span class="metric-label">Defect Rate</span>
+                                        <div class="metric-value">
+                                            <span class="value">2.3%</span>
+                                            <span class="status-good">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Pass Rate</span>
+                                        <div class="metric-value">
+                                            <span class="value">97.7%</span>
+                                            <span class="status-good">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Waste %</span>
+                                        <div class="metric-value">
+                                            <span class="value">1.8%</span>
+                                            <span class="status-good">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Rework</span>
+                                        <div class="metric-value">
+                                            <span class="value">0.2%</span>
+                                            <span class="status-good">✓</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card wide">
+                            <div class="card-header">
+                                <h3>Recent Alerts & Notifications</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="alerts-list">
+                                    <div class="alert-item warning">
+                                        <span class="alert-icon">⚠️</span>
+                                        <div class="alert-content">
+                                            <p class="alert-title">Machine M-05 Temperature High</p>
+                                            <p class="alert-time">10:45 AM - Line B</p>
+                                        </div>
+                                        <span class="alert-action">→</span>
+                                    </div>
+                                    <div class="alert-item info">
+                                        <span class="alert-icon">ℹ️</span>
+                                        <div class="alert-content">
+                                            <p class="alert-title">Scheduled Maintenance Complete</p>
+                                            <p class="alert-time">09:30 AM - Equipment</p>
+                                        </div>
+                                        <span class="alert-action">→</span>
+                                    </div>
+                                    <div class="alert-item success">
+                                        <span class="alert-icon">✓</span>
+                                        <div class="alert-content">
+                                            <p class="alert-title">Daily Production Target Achieved</p>
+                                            <p class="alert-time">08:15 AM - Production</p>
+                                        </div>
+                                        <span class="alert-action">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Production Page -->
+                <div id="production" class="page">
+                    <div class="page-header">
+                        <h2>Production Management</h2>
+                        <p>Monitor and Control Production Lines</p>
+                    </div>
+
+                    <div class="controls-bar">
+                        <button class="btn btn-primary">+ New Production Order</button>
+                        <button class="btn btn-secondary">Export Report</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Line</th>
+                                    <th>Product</th>
+                                    <th>Target Qty</th>
+                                    <th>Produced</th>
+                                    <th>Progress</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#PO-2024-001</td>
+                                    <td>Line A</td>
+                                    <td>Widget-X100</td>
+                                    <td>1000</td>
+                                    <td>850</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 85%;"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">In Progress</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#PO-2024-002</td>
+                                    <td>Line B</td>
+                                    <td>Component-B50</td>
+                                    <td>2000</td>
+                                    <td>1440</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 72%;"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">In Progress</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#PO-2024-003</td>
+                                    <td>Line C</td>
+                                    <td>Assembly-Z30</td>
+                                    <td>500</td>
+                                    <td>500</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 100%;"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-primary">Completed</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#PO-2024-004</td>
+                                    <td>Line A</td>
+                                    <td>Widget-X200</td>
+                                    <td>1500</td>
+                                    <td>450</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 30%;"></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">In Progress</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Equipment Page -->
+                <div id="equipment" class="page">
+                    <div class="page-header">
+                        <h2>Equipment Management</h2>
+                        <p>Machine Status and Maintenance Tracking</p>
+                    </div>
+
+                    <div class="controls-bar">
+                        <button class="btn btn-primary">+ Add Equipment</button>
+                        <button class="btn btn-secondary">Maintenance Schedule</button>
+                    </div>
+
+                    <div class="equipment-grid">
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <h4>Injection Molding Machine</h4>
+                                <span class="status-badge active">Operational</span>
+                            </div>
+                            <div class="equipment-body">
+                                <div class="equipment-detail">
+                                    <span class="label">Model:</span>
+                                    <span class="value">IMM-2000X</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Line:</span>
+                                    <span class="value">Line A</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Uptime:</span>
+                                    <span class="value">94.2%</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Last Service:</span>
+                                    <span class="value">5 days ago</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Next Service:</span>
+                                    <span class="value">12 days</span>
+                                </div>
+                            </div>
+                            <div class="equipment-footer">
+                                <button class="btn btn-sm btn-secondary">View Details</button>
+                                <button class="btn btn-sm btn-secondary">Schedule Service</button>
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <h4>Assembly Robot Arm</h4>
+                                <span class="status-badge active">Operational</span>
+                            </div>
+                            <div class="equipment-body">
+                                <div class="equipment-detail">
+                                    <span class="label">Model:</span>
+                                    <span class="value">KUKA-KR360</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Line:</span>
+                                    <span class="value">Line B</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Uptime:</span>
+                                    <span class="value">98.7%</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Last Service:</span>
+                                    <span class="value">2 days ago</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Next Service:</span>
+                                    <span class="value">18 days</span>
+                                </div>
+                            </div>
+                            <div class="equipment-footer">
+                                <button class="btn btn-sm btn-secondary">View Details</button>
+                                <button class="btn btn-sm btn-secondary">Schedule Service</button>
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <h4>CNC Milling Machine</h4>
+                                <span class="status-badge maintenance">Maintenance</span>
+                            </div>
+                            <div class="equipment-body">
+                                <div class="equipment-detail">
+                                    <span class="label">Model:</span>
+                                    <span class="value">HAAS-VF4</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Line:</span>
+                                    <span class="value">Line D</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Uptime:</span>
+                                    <span class="value">0%</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Last Service:</span>
+                                    <span class="value">Today</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Next Service:</span>
+                                    <span class="value">45 days</span>
+                                </div>
+                            </div>
+                            <div class="equipment-footer">
+                                <button class="btn btn-sm btn-secondary">View Details</button>
+                                <button class="btn btn-sm btn-secondary">End Maintenance</button>
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <h4>Packaging Machine</h4>
+                                <span class="status-badge active">Operational</span>
+                            </div>
+                            <div class="equipment-body">
+                                <div class="equipment-detail">
+                                    <span class="label">Model:</span>
+                                    <span class="value">FUJI-PACKER3000</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Line:</span>
+                                    <span class="value">Packaging</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Uptime:</span>
+                                    <span class="value">96.3%</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Last Service:</span>
+                                    <span class="value">8 days ago</span>
+                                </div>
+                                <div class="equipment-detail">
+                                    <span class="label">Next Service:</span>
+                                    <span class="value">9 days</span>
+                                </div>
+                            </div>
+                            <div class="equipment-footer">
+                                <button class="btn btn-sm btn-secondary">View Details</button>
+                                <button class="btn btn-sm btn-secondary">Schedule Service</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employees Page -->
+                <div id="employees" class="page">
+                    <div class="page-header">
+                        <h2>Employee Management</h2>
+                        <p>Workforce Information and Attendance</p>
+                    </div>
+
+                    <div class="controls-bar">
+                        <button class="btn btn-primary">+ Add Employee</button>
+                        <button class="btn btn-secondary">Generate Payroll</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Shift</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#EMP-001</td>
+                                    <td>John Smith</td>
+                                    <td>Production</td>
+                                    <td>Line Operator</td>
+                                    <td>Morning (6-2)</td>
+                                    <td><span class="badge badge-success">Present</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#EMP-002</td>
+                                    <td>Maria Garcia</td>
+                                    <td>Quality Control</td>
+                                    <td>QC Inspector</td>
+                                    <td>Morning (6-2)</td>
+                                    <td><span class="badge badge-success">Present</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#EMP-003</td>
+                                    <td>Robert Chen</td>
+                                    <td>Maintenance</td>
+                                    <td>Technician</td>
+                                    <td>Afternoon (2-10)</td>
+                                    <td><span class="badge badge-secondary">Off Shift</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#EMP-004</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>Administration</td>
+                                    <td>Supervisor</td>
+                                    <td>Morning (6-2)</td>
+                                    <td><span class="badge badge-success">Present</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#EMP-005</td>
+                                    <td>David Kim</td>
+                                    <td>Production</td>
+                                    <td>Line Operator</td>
+                                    <td>Night (10-6)</td>
+                                    <td><span class="badge badge-danger">Absent</span></td>
+                                    <td><button class="action-btn">⋮</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports" class="page">
+                    <div class="page-header">
+                        <h2>Reports & Analytics</h2>
+                        <p>Production Metrics and Performance Analysis</p>
+                    </div>
+
+                    <div class="controls-bar">
+                        <button class="btn btn-primary">Generate Report</button>
+                        <button class="btn btn-secondary">Download CSV</button>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Production Summary (This Month)</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="report-item">
+                                    <span class="report-label">Total Units Produced:</span>
+                                    <span class="report-value">67,850</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Target Units:</span>
+                                    <span class="report-value">70,000</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Achievement Rate:</span>
+                                    <span class="report-value">96.9%</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Average Daily Output:</span>
+                                    <span class="report-value">2,260 units</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Quality Metrics (This Month)</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="report-item">
+                                    <span class="report-label">Total Defects:</span>
+                                    <span class="report-value">1,560</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Defect Rate:</span>
+                                    <span class="report-value">2.3%</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Pass Rate:</span>
+                                    <span class="report-value">97.7%</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Cost of Defects:</span>
+                                    <span class="report-value">$45,240</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Efficiency Metrics (This Month)</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="report-item">
+                                    <span class="report-label">Overall Equipment Effectiveness:</span>
+                                    <span class="report-value">89.4%</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Planned Downtime:</span>
+                                    <span class="report-value">48 hours</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Unplanned Downtime:</span>
+                                    <span class="report-value">12 hours</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Labor Efficiency:</span>
+                                    <span class="report-value">92.1%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Safety & Compliance (This Month)</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="report-item">
+                                    <span class="report-label">Safety Incidents:</span>
+                                    <span class="report-value">0</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Lost Time Injuries:</span>
+                                    <span class="report-value">0</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Safety Training Sessions:</span>
+                                    <span class="report-value">12</span>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Compliance Score:</span>
+                                    <span class="report-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page">
+                    <div class="page-header">
+                        <h2>System Settings</h2>
+                        <p>Configure Plant Operations and Preferences</p>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>General Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Plant Name</label>
+                                <input type="text" value="Manufacturing Plant - Central Hub" />
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" value="Industrial Zone, City" />
+                            </div>
+                            <div class="form-group">
+                                <label>Operating Hours</label>
+                                <input type="text" value="6:00 AM - 10:00 PM (3 Shifts)" />
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Production Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Daily Production Target (Units)</label>
+                                <input type="number" value="2500" />
+                            </div>
+                            <div class="form-group">
+                                <label>Quality Pass Threshold (%)</label>
+                                <input type="number" value="95" />
+                            </div>
+                            <div class="form-group">
+                                <label>Maintenance Interval (Days)</label>
+                                <input type="number" value="30" />
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Alert Settings</h3>
+                        <div class="settings-form">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="alert-downtime" checked />
+                                <label for="alert-downtime">Alert on Equipment Downtime</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="alert-quality" checked />
+                                <label for="alert-quality">Alert on Quality Issues</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="alert-maintenance" checked />
+                                <label for="alert-maintenance">Alert on Maintenance Due</label>
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
